@@ -1,0 +1,40 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Калькулятор";
+}
+
+<h2>Простой калькулятор</h2>
+
+<form method="post">
+    <div>
+        <label>Первое число:</label>
+        <input type="number" step="any" name="FirstNumber" value="@Model.FirstNumber" required />
+    </div>
+
+    <div>
+        <label>Второе число:</label>
+        <input type="number" step="any" name="SecondNumber" value="@Model.SecondNumber" required />
+    </div>
+
+    <div>
+        <label>Операция:</label>
+        <select name="Operation">
+            <option value="Add" selected="@(Model.Operation=="Add")">Сложение</option>
+            <option value="Subtract" selected="@(Model.Operation=="Subtract")">Вычитание</option>
+            <option value="Multiply" selected="@(Model.Operation=="Multiply")">Умножение</option>
+            <option value="Divide" selected="@(Model.Operation=="Divide")">Деление</option>
+        </select>
+    </div>
+
+    <button type="submit">Вычислить</button>
+</form>
+
+@if (Model.Result.HasValue)
+{
+    <h3>Результат: @Model.Result</h3>
+}
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <p style="color:red">@Model.ErrorMessage</p>
+}
